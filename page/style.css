@@ -1,0 +1,725 @@
+:root {
+  color-scheme: dark;
+  --page: #0b0c0b;
+  --ink: #f3f4e1;
+  --muted: #8b8d84;
+  --dim: #7c7e75;
+  --rule: #24261f;
+  --accent: #6fd6c4;
+  --wave: #60635a;
+  --font-text: "Ubuntu", "SF Pro Text", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --transport-h: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--page); }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: var(--page); }
+
+#backdrop {
+  position: fixed;
+  inset: -14px;
+  z-index: 0;
+  display: block;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  pointer-events: none;
+  filter: blur(2px) saturate(1.05);
+}
+
+/* One flat wash over the stone. Weak enough that the light still reads at the
+   margins, strong enough that every tone in the column clears AA. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(11, 12, 11, 0.8);
+}
+
+/* A second, softer wash confined to the column: the margins keep the stone,
+   the text sits on a darker pool. */
+.scrim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(50% 80% at 50% 45%,
+    rgba(11, 12, 11, 0.52) 0%,
+    rgba(11, 12, 11, 0.52) 60%,
+    rgba(11, 12, 11, 0) 100%);
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 56px 24px calc(80px + var(--transport-h) + env(safe-area-inset-bottom, 0px));
+}
+
+header {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 24px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.title-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+  flex: 1;
+  position: relative; /* containing block for the absolute mark-box */
+}
+
+.titles {
+  min-width: 0;
+  flex: 1;
+}
+
+/* fitMark in player.js positions this absolutely and sizes it to the text
+   block's height; it stays hidden until it has a size. The img fills it and
+   carries the squircle radius. */
+.mark-box {
+  flex: 0 0 auto;
+  visibility: hidden;
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+  width: 100%; /* explicit fill: inset alone does not stretch a replaced */
+  height: 100%; /* element, and the width/height attrs win over inset */
+  object-fit: cover;
+  display: block;
+  border-radius: 22.37%; /* macOS squircle ratio, scales with the box */
+}
+
+h1 {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.strap {
+  color: var(--muted);
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.volume label {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.volume-value {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  min-width: 22px;
+  text-align: right;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 104px;
+  height: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--wave);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus::-webkit-slider-thumb {
+  background: var(--accent);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 1px;
+  background: var(--wave);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+input[type="range"]:hover::-moz-range-thumb,
+input[type="range"]:focus::-moz-range-thumb {
+  background: var(--accent);
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+
+ol.tracks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.track {
+  border-bottom: 1px solid var(--rule);
+  padding: 28px 0 24px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.index {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  margin: 6px 0 0;
+}
+
+.meta {
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.track.is-current .index { color: var(--accent); }
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 0;
+}
+
+.toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Icon geometry is measured from the centre, so the coarse-pointer size only
+   changes the box. */
+.toggle::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 3.5px);
+  top: calc(50% - 5px);
+  border-left: 7px solid var(--ink);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.toggle.playing::before {
+  border: none;
+  left: calc(50% - 4px);
+  top: calc(50% - 5px);
+  width: 3px;
+  height: 10px;
+  background: var(--ink);
+  box-shadow: 5px 0 0 var(--ink);
+}
+
+.toggle:hover { border-color: var(--accent); }
+.toggle:hover::before { border-left-color: var(--accent); }
+.toggle.playing:hover::before {
+  border-left-color: transparent;
+  background: var(--accent);
+  box-shadow: 5px 0 0 var(--accent);
+}
+
+.scrub {
+  flex: 1 1 auto;
+  height: 72px;
+  min-width: 0;
+}
+
+.wave {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.clock {
+  flex: 0 0 auto;
+  min-width: 38px;
+  text-align: right;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+
+.drawer[hidden] { display: none; }
+
+.score {
+  display: block;
+  width: 100%;
+  height: 132px;
+}
+
+.actions {
+  margin: 9px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.actions a,
+.score-open,
+.roll-toggle { margin-right: 14px; }
+
+.score-open,
+.roll-toggle {
+  appearance: none;
+  border: 0;
+  padding: 5px 0;
+  margin-top: -5px;
+  margin-bottom: -5px;
+  min-height: 24px;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.score-open:hover,
+.roll-toggle:hover { color: var(--accent); }
+
+a {
+  color: var(--dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  margin-top: 40px;
+}
+
+body:has(.score-dialog[open]) { overflow: hidden; }
+
+.score-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(880px, calc(100vw - 40px));
+  height: min(82vh, 760px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--page);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.score-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.dialog-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dialog-head h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  text-transform: lowercase;
+}
+
+.dialog-close {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.dialog-close:hover { color: var(--accent); }
+
+.score-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 16px 18px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre;
+  tab-size: 2;
+  scrollbar-color: var(--rule) transparent;
+}
+
+.score-comment { color: var(--dim); }
+.score-directive { color: var(--accent); }
+
+.dialog-foot {
+  padding: 10px 18px 13px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.transport {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--page);
+  border-top: 1px solid var(--rule);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.transport-inner {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: grid;
+  grid-template-columns: auto minmax(100px, 180px) 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.transport-toggle:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.transport-toggle:disabled:hover { border-color: var(--rule); }
+.transport-toggle:disabled:hover::before { border-left-color: var(--ink); }
+
+.transport-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.transport-title.is-empty { color: var(--dim); }
+
+.transport-seek {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.transport-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.transport-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--wave);
+}
+
+.transport-fill {
+  position: relative;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+}
+
+.transport-fill::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.transport-track:hover .transport-fill::after,
+.transport-track:focus-visible .transport-fill::after { background: var(--accent); }
+
+.transport-track.is-empty {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.transport-time {
+  flex: 0 0 auto;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  min-width: 76px;
+  text-align: right;
+}
+
+.volume-toggle {
+  display: none;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.volume-toggle:hover { color: var(--accent); }
+
+.toggle:focus-visible,
+.wave:focus-visible,
+.score-open:focus-visible,
+.roll-toggle:focus-visible,
+.transport-toggle:focus-visible,
+.transport-track:focus-visible,
+.volume-toggle:focus-visible,
+.dialog-close:focus-visible,
+.score-text:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  :root { --transport-h: 96px; }
+  main { padding: 34px 18px calc(56px + var(--transport-h) + env(safe-area-inset-bottom, 0px)); }
+
+  /* No margins to keep on a phone, so the pool opens up to cover the full
+     measure instead of fading before the end of each line. */
+  .scrim::after {
+    background: radial-gradient(82% 80% at 50% 45%,
+      rgba(11, 12, 11, 0.52) 0%,
+      rgba(11, 12, 11, 0.52) 62%,
+      rgba(11, 12, 11, 0) 100%);
+  }
+
+  .head {
+    grid-template-columns: 22px 1fr;
+    gap: 8px 10px;
+  }
+
+  /* The mark sits above the titles on a phone: at 128px beside them it eats a
+     third of the width and squeezes the strap into six lines. fitMark clears
+     its inline geometry at this breakpoint and sets 72px. */
+  .title-block {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mark-box {
+    position: relative;
+    width: 72px;
+    height: 72px;
+  }
+
+  .meta {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -2px;
+  }
+
+  .player { gap: 10px; }
+  .scrub { height: 48px; }
+
+  .score { height: 92px; }
+
+  .transport-inner {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "play title volume"
+      "seek seek seek";
+    gap: 8px 12px;
+    padding: 10px 18px;
+  }
+
+  .transport-toggle { grid-area: play; }
+  .transport-title { grid-area: title; }
+  .volume-toggle {
+    grid-area: volume;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .transport-seek { grid-area: seek; }
+
+  .volume {
+    position: absolute;
+    right: 18px;
+    bottom: calc(100% + 8px);
+    display: none;
+    padding: 10px 12px;
+    background: var(--page);
+    border: 1px solid var(--rule);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+  }
+
+  .volume.is-open { display: flex; }
+
+  .score-dialog { width: calc(100vw - 24px); height: 80vh; }
+  .dialog-head, .dialog-foot { padding-left: 14px; padding-right: 14px; }
+  .score-text { padding: 14px; font-size: 11px; }
+
+  footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* Coarse pointers get the larger hit boxes; the icons stay centred because
+   their geometry is measured from the centre. */
+@media (pointer: coarse) {
+  .toggle { width: 44px; height: 44px; }
+  .transport-track { height: 32px; }
+  input[type="range"] { height: 32px; }
+
+  .score-open,
+  .roll-toggle {
+    min-height: 32px;
+    padding: 8px 0;
+    margin-top: -8px;
+    margin-bottom: -8px;
+  }
+}

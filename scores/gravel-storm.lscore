@@ -1,0 +1,216 @@
+# gravel storm
+# stochastic texture: isolated clicks -> dense stereo storm -> a few dry clicks.
+# tempo is only a placement grid; the note times are hand-scattered, not a groove.
+
+bpm 66
+duration 43
+ringout 1
+peak -1
+fade 40
+
+preset rolling gravel
+
+# breathing: dens wanders +-16 points at 0.35 Hz, width drifts on a slow sine
+rrnd 0.35 0.5 0.45 320
+route 0 rrnd dens 0.16
+lfo 0.13 0.5 0.25 0
+route 1 lfo wdth 0.10
+
+# --- 0-8 s: sparse dry clicks, strike forward, short trails ---------------
+set mat 46
+set ring 26
+set dens 15
+set tail 30
+set dust 22
+set edge 72
+set irrg 44
+set wdth 40
+set mix 32
+set vol 2
+
+at 3.0 dens 20
+at 3.0 dust 26
+at 5.6 dens 24
+at 5.6 dust 30
+at 5.6 mix 34
+at 7.6 dens 28
+at 7.6 tail 38
+at 7.6 dust 36
+at 7.6 irrg 48
+
+# --- 8-26 s: the storm arrives, thickening and brightening ----------------
+at 8.8 mat 50
+at 8.8 ring 30
+at 8.8 dens 70
+at 8.8 tail 70
+at 8.8 dust 60
+at 8.8 irrg 55
+at 8.8 wdth 66
+at 8.8 mix 44
+
+at 11.5 dens 74
+at 11.5 tail 74
+at 11.5 dust 64
+at 11.5 irrg 60
+at 11.5 wdth 70
+at 11.5 mix 48
+at 11.5 ring 33
+
+at 14.5 dens 78
+at 14.5 tail 78
+at 14.5 dust 68
+at 14.5 irrg 64
+at 14.5 wdth 73
+at 14.5 mix 52
+at 14.5 mat 53
+
+at 17.5 dens 81
+at 17.5 tail 80
+at 17.5 dust 70
+at 17.5 irrg 68
+at 17.5 wdth 76
+at 17.5 mix 56
+at 17.5 ring 36
+
+at 20.5 dens 84
+at 20.5 tail 82
+at 20.5 dust 73
+at 20.5 irrg 70
+at 20.5 wdth 79
+at 20.5 mix 59
+at 20.5 mat 55
+
+at 23.5 dens 87
+at 23.5 tail 85
+at 23.5 dust 76
+at 23.5 irrg 73
+at 23.5 wdth 82
+at 23.5 mix 62
+at 23.5 ring 38
+
+at 26.5 dens 89
+at 26.5 tail 87
+at 26.5 dust 78
+at 26.5 irrg 74
+at 26.5 wdth 84
+at 26.5 mix 64
+at 26.5 mat 57
+
+# --- 26-34 s: peak opens out, scatter, a breath, then the last surge ------
+at 28.6 widthscatter on
+at 28.6 dens 84
+at 28.6 tail 82
+at 28.6 dust 74
+at 28.6 irrg 72
+at 28.6 wdth 84
+at 28.6 mix 74
+at 28.6 mat 58
+at 28.6 ring 40
+
+at 30.6 dens 88
+at 30.6 tail 84
+at 30.6 mix 78
+at 30.6 wdth 88
+at 30.6 dust 76
+
+at 33.0 dens 80
+at 33.0 mix 72
+at 33.0 wdth 82
+
+at 35.0 dens 90
+at 35.0 tail 86
+at 35.0 mix 82
+at 35.0 wdth 90
+at 35.0 irrg 76
+at 35.0 dust 78
+
+# shorten the storms before the floor drops out
+at 36.2 tail 58
+at 36.2 dens 82
+at 36.2 mix 76
+at 36.2 wdth 74
+
+# --- 34 s-end: withdraw, dry click by click -------------------------------
+at 37.4 widthscatter off
+at 37.4 dens 24
+at 37.4 tail 34
+at 37.4 mix 32
+at 37.4 dust 18
+at 37.4 irrg 46
+at 37.4 wdth 44
+at 37.4 ring 26
+at 37.4 mat 45
+at 37.4 vol 1
+
+at 39.2 dens 20
+at 39.2 dust 12
+at 39.2 mix 28
+at 39.2 wdth 40
+
+at 41.0 dens 16
+at 41.0 tail 30
+at 41.0 mix 26
+at 41.0 dust 8
+at 41.0 irrg 44
+at 41.0 vol 0
+
+# --- notes: A2 E3 A3 E4 A4, irregular spacing, odd rests -----------------
+# sparse opening: isolated rattles with real gaps
+note 0.00 69 0.72 0.12
+note 1.30 57 0.74 0.12
+note 2.55 64 0.58 0.10
+note 3.10 52 0.74 0.15
+note 4.05 69 0.54 0.10
+note 4.95 64 0.60 0.10
+note 5.85 45 0.80 0.20
+note 7.10 69 0.56 0.10
+note 8.35 57 0.60 0.10
+
+# build: uneven clusters and rests, tightening as it thickens
+note 9.00 69 0.60 0.10
+note 9.55 64 0.56 0.10
+note 10.70 57 0.62 0.10
+note 11.30 69 0.58 0.10
+note 12.90 52 0.64 0.12
+note 13.25 64 0.60 0.10
+note 14.60 69 0.60 0.10
+note 15.80 45 0.74 0.18
+note 16.30 64 0.58 0.10
+note 17.40 57 0.60 0.10
+note 18.20 69 0.62 0.10
+note 18.75 64 0.58 0.10
+note 20.10 52 0.64 0.12
+note 20.45 69 0.62 0.10
+note 21.60 57 0.62 0.10
+note 22.30 64 0.60 0.10
+note 23.10 69 0.66 0.10
+note 23.90 52 0.66 0.12
+note 24.55 64 0.62 0.10
+note 25.30 69 0.68 0.10
+note 25.75 57 0.64 0.10
+note 26.60 64 0.64 0.10
+note 27.10 69 0.68 0.10
+note 28.10 69 0.70 0.10
+
+# peak: wide and clustered, a breath at 30 s, a last surge at 32 s
+note 28.60 69 0.68 0.10
+note 29.05 64 0.64 0.10
+note 30.00 45 0.74 0.20
+note 30.40 69 0.66 0.10
+note 31.40 57 0.66 0.10
+note 31.80 64 0.64 0.10
+note 33.00 52 0.70 0.12
+note 33.40 69 0.68 0.10
+note 34.30 64 0.66 0.10
+note 35.10 69 0.72 0.10
+note 35.55 57 0.68 0.10
+note 36.30 64 0.64 0.10
+note 36.80 69 0.66 0.10
+
+# withdraw: a few dry clicks and one last low answer
+note 37.55 69 0.64 0.10
+note 38.70 57 0.60 0.10
+note 39.60 64 0.56 0.10
+note 40.90 45 0.70 0.16
+note 42.15 69 0.58 0.10
+note 42.80 57 0.56 0.10

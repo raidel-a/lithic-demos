@@ -1,0 +1,230 @@
+# fissure - gated side of lithic. 126 bpm, 76 beats + 2 ringout.
+# Pulse: D2/A1/C2 held through gate. Ticks: short dry A4-C4-D4-E4-F4-G4.
+# Breakdown 44-60 releases the gate; return 60-76 with the gate back on.
+
+bpm 126
+duration 76
+ringout 2
+peak -1
+fade 1200
+preset "open fissure"
+
+# --- modulation: two routes only -------------------------------------------
+# follower opens the trail rate on accented low notes
+route 0 atrg dens 0.10
+atrg 0.2 120 1.0
+# slow 16th-note colour drift on the material
+route 1 seq mat 0.2
+seq 8.4 16 0.30 0.62 0.40 0.70 0.34 0.58 0.44 0.66 0.36 0.60 0.30 0.68 0.42 0.56 0.38 0.64
+
+# --- base -------------------------------------------------------------------
+set vol 0
+
+# ===========================================================================
+# intro: 3 bars (0-12), pulse only. expose the material, then close the gap.
+# ===========================================================================
+at 0 dens 36
+at 0 tail 26
+at 0 mix 62
+at 0 mat 46
+at 0 ring 52
+at 0 wdth 36
+at 0 irrg 50
+at 0 dust 50
+at 0 edge 74
+
+note 0 38 0.90 2.0
+note 2.5 38 0.75 1.4
+at 3 dens 48
+at 3 ring 58
+at 3 tail 30
+note 4 38 0.94 1.9
+note 6 33 0.88 1.9
+at 7 dens 52
+at 7 ring 62
+note 8 38 0.98 1.9
+note 10 38 0.92 1.9
+at 10 dens 54
+at 10 mat 50
+at 10 wdth 48
+
+# ===========================================================================
+# groove: 8 bars (12-44), pulse + ticks
+# ===========================================================================
+at 12 dens 54
+at 12 tail 30
+at 12 mix 50
+at 12 mat 52
+at 12 ring 64
+at 12 wdth 50
+at 12 irrg 52
+at 12 dust 58
+at 20 ring 66
+at 28 dens 55
+at 28 wdth 56
+at 28 mat 55
+at 36 dens 54
+at 36 mat 58
+at 36 wdth 62
+
+pattern lowA
+note 0 38 0.98 1.9
+note 2 38 0.90 1.9
+note 4 38 1.00 1.9
+note 6 33 0.94 1.9
+note 8 38 0.92 1.9
+note 10 33 0.88 1.9
+note 12 38 0.96 1.9
+note 14 33 0.92 1.9
+end
+
+pattern lowB
+note 0 36 0.98 1.9
+note 2 36 0.90 1.9
+note 4 38 1.00 1.9
+note 6 38 0.94 1.9
+note 8 38 0.98 1.9
+note 10 33 0.92 1.9
+note 12 36 0.96 1.9
+note 14 38 1.00 1.9
+end
+
+pattern tickA
+note 0.5 69 0.85 0.12
+note 1.0 62 0.50 0.12
+note 1.5 64 0.70 0.12
+note 2.5 69 0.55 0.12
+note 3.0 67 0.45 0.12
+note 3.5 62 0.78 0.12
+end
+
+pattern tickB
+note 0.25 65 0.40 0.10
+note 0.75 69 0.75 0.10
+note 1.5 60 0.55 0.12
+note 2.25 64 0.62 0.10
+note 2.75 67 0.85 0.10
+note 3.25 62 0.45 0.10
+note 3.75 69 0.70 0.10
+end
+
+pattern tickC
+note 0.5 69 0.88 0.12
+note 1.0 67 0.58 0.10
+note 1.5 64 0.80 0.12
+note 2.0 62 0.55 0.10
+note 2.5 69 0.68 0.10
+note 3.0 60 0.50 0.10
+note 3.5 65 0.85 0.12
+end
+
+pattern tickFill
+note 0.25 57 0.45 0.10
+note 0.5 69 0.80 0.10
+note 0.75 62 0.55 0.10
+note 1.0 64 0.75 0.10
+note 1.25 67 0.62 0.10
+note 1.5 69 0.90 0.10
+note 2.0 65 0.58 0.10
+note 2.25 64 0.72 0.10
+note 2.5 62 0.62 0.10
+note 2.75 60 0.80 0.10
+note 3.0 69 0.68 0.10
+note 3.25 67 0.78 0.10
+note 3.5 64 0.88 0.10
+note 3.75 57 0.62 0.10
+end
+
+place lowA 12 16 1
+place lowB 28 16 1
+
+place tickA 12 8 2
+place tickB 16 8 2
+place tickC 28 8 1
+place tickB 32 4 1
+place tickA 36 4 1
+place tickFill 40 4 1
+
+# ===========================================================================
+# breakdown: 4 bars (44-60), gate off, tail and mix open, no pulse
+# ===========================================================================
+at 44 gate off
+at 44 dens 40
+at 44 tail 80
+at 44 mix 86
+at 44 mat 66
+at 44 wdth 88
+at 44 irrg 60
+at 44 ring 66
+at 44 vol -1.5
+at 48 dens 38
+at 48 mat 74
+at 48 mix 88
+at 48 wdth 94
+at 53 dens 40
+at 53 mat 60
+at 53 mix 78
+at 53 wdth 72
+at 55 tail 62
+
+note 44 38 1.00 3.0
+note 45.5 69 0.55 0.25
+note 47.5 64 0.50 0.25
+note 49.5 33 0.90 3.0
+note 51 67 0.55 0.25
+note 54 69 0.48 0.3
+note 55.5 38 0.82 2.5
+note 57 62 0.52 0.3
+
+
+# ===========================================================================
+# return: 4 bars (60-76), gate back on, pulse + ticks
+# ===========================================================================
+at 60 gate on
+at 60 dens 55
+at 60 tail 30
+at 60 mix 48
+at 60 mat 56
+at 60 wdth 60
+at 60 irrg 50
+at 60 ring 66
+at 60 vol 0
+at 64 dens 55
+at 64 mat 58
+at 64 wdth 64
+at 68 dens 55
+at 68 wdth 68
+
+pattern returnLow
+note 0 38 0.98 1.9
+note 2 38 0.90 1.9
+note 4 38 1.00 1.9
+note 6 36 0.94 1.9
+note 8 33 0.96 1.9
+note 10 33 0.90 1.9
+end
+
+place returnLow 60 12 1
+
+place tickB 60 4 1
+place tickA 64 4 1
+place tickC 68 4 1
+
+# ending: thin out, last low note releases the gate (74)
+at 72 dens 50
+at 72 mix 54
+at 74 gate off
+at 74 dens 30
+at 74 tail 54
+at 74 mix 88
+at 74 mat 70
+at 74 wdth 82
+at 74 irrg 62
+at 74 ring 70
+at 74 vol 3.5
+
+note 72.5 69 0.80 0.12
+note 73 64 0.65 0.10
+note 73.5 67 0.85 0.10
+note 74 38 0.88 1.5
+note 74.5 69 0.55 0.2

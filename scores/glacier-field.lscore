@@ -1,0 +1,165 @@
+# glacier field
+# Slow harmonic field: open fifths and a moving bass, one bright shift in the middle.
+# 33 beats at 46 bpm = 43.0 s. Body chords every 2.2 beats so the trails overlap.
+# First and last chords are gate-held: a frozen opening slab and a dissolving final ring.
+
+bpm 46
+duration 32
+ringout 1
+peak -1
+fade 1400
+preset "glacial drift"
+
+# ---- base: darker and sparser than the preset, ring and trail opened up ----
+set mat 42
+set ring 74
+set dens 40
+set tail 90
+set dust 44
+set edge 82
+set irrg 48
+set wdth 72
+set mix 48
+set vol 0
+
+# very slow width drift: one cycle over ~22 s, widest around the harmonic shift
+lfo 0.045 0.5 0.3 0
+route 0 lfo wdth 0.08
+
+# ---- opening: one chord alone, gate-held for five and a half seconds ----
+# A1 E2 A2 (root, fifth, octave)
+at 0 gate on
+note 0.0 33 0.58 4.2
+note 0.0 40 0.60 4.2
+note 0.0 45 0.56 4.2
+
+# release the opening into the field; later chords use the ordinary finite trail
+at 4.3 gate off
+
+# ---- A: low bass walks, open fifths and sevenths ----
+at 4.4 wdth 74
+at 4.4 mix 50
+
+# Dm7 (no third): D2 A2 C3 D3
+note 4.4 38 0.62 2.0
+note 4.4 45 0.64 2.0
+note 4.4 48 0.60 2.0
+note 4.4 50 0.58 2.0
+
+at 6.6 mat 45
+
+# Bb add9 (no third): Bb1 F2 Bb2 C3
+note 6.6 34 0.64 2.0
+note 6.6 41 0.66 2.0
+note 6.6 46 0.62 2.0
+note 6.6 48 0.60 2.0
+
+at 8.8 mat 48
+
+# F/A: A1 F2 C3 F3 (the third in the bass)
+note 8.8 33 0.66 2.0
+note 8.8 41 0.68 2.0
+note 8.8 48 0.64 2.0
+note 8.8 53 0.60 2.0
+
+# ---- B: the field opens ----
+at 11.0 mat 52
+at 11.0 ring 78
+at 11.0 dens 44
+at 11.0 wdth 78
+at 11.0 mix 54
+at 11.0 tail 94
+
+# C add9 (no third): C2 G2 C3 D3
+note 11.0 36 0.70 2.0
+note 11.0 43 0.72 2.0
+note 11.0 48 0.68 2.0
+note 11.0 50 0.66 2.0
+
+at 13.2 dens 46
+
+# Dm7 again, bass low
+note 13.2 38 0.70 2.0
+note 13.2 45 0.72 2.0
+note 13.2 48 0.68 2.0
+note 13.2 50 0.66 2.0
+
+# ---- lift toward the shift, tail and width opening ----
+at 15.4 mat 58
+at 15.4 ring 80
+at 15.4 dens 48
+at 15.4 wdth 80
+at 15.4 mix 58
+at 15.4 tail 98
+
+# Bb add9, heard brighter this time
+note 15.4 34 0.70 2.0
+note 15.4 41 0.72 2.0
+note 15.4 46 0.68 2.0
+note 15.4 48 0.66 2.0
+
+# F/A, the last chord before the turn
+note 17.6 33 0.70 2.0
+note 17.6 41 0.72 2.0
+note 17.6 48 0.68 2.0
+note 17.6 53 0.64 2.0
+
+# ---- harmonic shift at 19.8 beats (60%): E major, the only third, brightest ----
+at 19.8 mat 66
+at 19.8 ring 82
+at 19.8 dens 50
+at 19.8 wdth 82
+at 19.8 mix 62
+at 19.8 tail 100
+
+note 19.8 40 0.76 2.0
+note 19.8 47 0.78 2.0
+note 19.8 52 0.74 2.0
+note 19.8 56 0.72 2.0
+
+# ---- fall away: Bb over A, then Am7, then home ----
+at 22.0 mat 58
+at 22.0 ring 79
+at 22.0 dens 46
+at 22.0 wdth 80
+at 22.0 mix 58
+at 22.0 tail 96
+
+note 22.0 34 0.68 2.2
+note 22.0 41 0.70 2.2
+note 22.0 46 0.66 2.2
+note 22.0 48 0.64 2.2
+
+at 24.2 mat 52
+at 24.2 ring 77
+at 24.2 dens 42
+at 24.2 wdth 78
+at 24.2 mix 54
+at 24.2 tail 92
+
+# Am7 (no third): A1 E2 G2 A2
+# hold ends before the final A enters, so its note-off cannot release the gated chord
+note 24.2 33 0.66 2.0
+note 24.2 40 0.68 2.0
+note 24.2 43 0.64 2.0
+note 24.2 45 0.60 2.0
+
+# ---- final statement: the opening voicing, held and allowed to dissolve ----
+at 26.0 mat 48
+at 26.0 ring 76
+at 26.0 dens 38
+at 26.0 wdth 76
+at 26.0 mix 56
+at 26.0 tail 88
+at 26.0 gate on
+
+note 26.4 33 0.58 7.0
+note 26.4 40 0.60 7.0
+note 26.4 45 0.56 7.0
+
+# taper the held ring through the last seven seconds
+at 28.9 vol -2
+at 29.9 vol -5
+at 30.9 vol -10
+at 31.9 vol -16
+at 32.6 vol -24

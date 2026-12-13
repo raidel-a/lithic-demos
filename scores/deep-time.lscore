@@ -1,0 +1,122 @@
+# deep time
+# slow geological build on bedrock: single strikes first, then a low resonant field.
+# bpm 48, 34 beats + 2 ringout = 45 s.
+
+bpm 48
+duration 34
+ringout 2
+peak -1
+fade 120
+preset bedrock
+
+# one very slow drift, stereo width only
+route 1 lfo wdth 0.12
+lfo 0.07 0.5 0 0
+
+# ---- section A: exposed strikes (beats 0-6.4, 0-8 s) -------------------
+# dens 18 -> 28 (about 4 -> 9 trail hits/s), mix low so the strike leads
+set mat 50
+set ring 60
+set vol 0
+at 0  dens 18
+at 0  tail 70
+at 0  mix 24
+at 0  wdth 34
+at 4.0 dens 28
+at 4.0 tail 68
+at 4.0 mix 36
+at 4.0 wdth 40
+at 4.0 ring 63
+
+# ---- section B: accumulation (beats 7-20, 8.8-25 s) ---------------------
+at 7.0  dens 38
+at 7.0  tail 50
+at 7.0  mix 40
+at 7.0  wdth 44
+at 7.0  ring 65
+at 10.9 dens 46
+at 10.9 tail 56
+at 10.9 mix 44
+at 10.9 wdth 50
+at 10.9 ring 67
+at 14.8 dens 54
+at 14.8 tail 62
+at 14.8 mix 47
+at 14.8 wdth 56
+at 14.8 ring 69
+at 18.7 dens 58
+at 18.7 tail 66
+at 18.7 mix 50
+at 18.7 wdth 62
+at 18.7 ring 70
+
+# ---- section C: full field (beats 20-25.5, 25-32 s) ---------------------
+at 20.0 dens 60
+at 20.0 tail 70
+at 20.0 mix 51
+at 20.0 wdth 66
+at 20.0 ring 72
+
+# ---- section D: recession (beats 25.5-31, 32-39 s) ----------------------
+at 25.5 dens 48
+at 25.5 tail 58
+at 25.5 mix 46
+at 25.5 wdth 56
+at 25.5 ring 68
+at 28.0 dens 36
+at 28.0 tail 50
+at 28.0 mix 42
+at 28.0 wdth 50
+at 28.0 ring 65
+at 30.0 dens 26
+at 30.0 tail 44
+at 30.0 mix 38
+at 30.0 wdth 45
+at 30.0 ring 62
+
+# ---- section E: last strikes, ringout carries (beats 31-34) -------------
+at 31.5 dens 18
+at 31.5 tail 50
+at 31.5 mix 36
+at 31.5 wdth 42
+at 31.5 ring 61
+at 32.8 dens 14
+at 32.8 tail 54
+at 32.8 mix 38
+at 32.8 wdth 38
+at 32.8 ring 61
+
+# ---- notes: A1 / E2 / A2, one B2 fifth, one A3 accent -------------------
+# A: single strikes, one every 2.4 beats (3 s)
+note 0.0  33 0.92 0.30
+note 2.4  40 0.85 0.30
+note 4.8  33 0.88 0.30
+
+# B: build, alternating low root and fifth/octave
+note 7.0  45 0.70 0.30
+note 8.3  33 0.82 0.30
+note 9.6  40 0.78 0.30
+note 10.9 45 0.74 0.30
+note 12.2 33 0.84 0.30
+note 13.5 40 0.80 0.30
+note 14.8 45 0.76 0.30
+note 16.1 33 0.86 0.30
+note 17.4 40 0.82 0.30
+note 18.7 45 0.80 0.30
+
+# C: field peaks; fifths stack (E2-B2), A3 is the one high accent
+note 20.0 33 0.88 0.30
+note 21.1 40 0.84 0.30
+note 22.2 45 0.82 0.30
+note 23.3 40 0.78 0.30
+note 24.4 47 0.74 0.30
+note 25.5 57 0.88 0.30
+
+# D: recede
+note 26.6 40 0.84 0.30
+note 28.0 33 0.76 0.30
+note 29.5 45 0.66 0.30
+
+# E: sparse close, final tail runs into ringout
+note 31.5 33 0.74 0.30
+note 33.2 40 0.62 0.30
