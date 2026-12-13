@@ -238,14 +238,6 @@ h2 {
   text-transform: lowercase;
 }
 
-.note {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-  margin: 6px 0 0;
-}
-
 .meta {
   color: var(--dim);
   font-family: var(--font-mono);
